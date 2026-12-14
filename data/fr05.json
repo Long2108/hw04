@@ -1,0 +1,14 @@
+[
+{"id":"TC-FR05-01","scenario":"Load product listing","kind":"list","expectedCount":5},
+{"id":"TC-FR05-02","scenario":"Product card image and information","kind":"image"},
+{"id":"TC-FR05-03","scenario":"Empty search shows all products","kind":"search","query":"","expectedCount":5},
+{"id":"TC-FR05-04","scenario":"Exact product search","kind":"search","query":"iPhone 15 Pro Max","expectedCount":1,"expectedName":"iPhone 15 Pro Max"},
+{"id":"TC-FR05-05","scenario":"Partial product search","kind":"search","query":"Galaxy","expectedCount":1,"expectedName":"Samsung Galaxy S24 Ultra"},
+{"id":"TC-FR05-06","scenario":"No-result search","kind":"search","query":"not-a-real-product-xyz","expectedCount":0},
+{"id":"TC-FR05-07","scenario":"Special character input","kind":"search","query":"!@#$%","expectedCount":0},
+{"id":"TC-FR05-08","scenario":"XSS-like input remains text","kind":"xss","query":"<script>window.__hw04xss=1</script>"},
+{"id":"TC-FR05-09","scenario":"Loading state while products load","kind":"loading"},
+{"id":"TC-FR05-10","scenario":"Empty product API response","kind":"empty-db"},
+{"id":"TC-FR05-11","scenario":"Product image has descriptive alt text","kind":"alt"},
+{"id":"TC-FR05-12","scenario":"Page has one primary heading","kind":"heading"}
+]

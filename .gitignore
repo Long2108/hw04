@@ -1,0 +1,13 @@
+node_modules/
+runtime/database.sqlite*
+test-results/
+playwright-report/
+tmp/
+reports/*/trace/
+reports/*/data/
+*.zip
+inspect-html.cjs
+inspect_report.py
+map_screenshots.py
+render_docs.cjs
+render_docs.py
