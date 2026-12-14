@@ -1,0 +1,22 @@
+[
+{"id":"TC-FR16-01","scenario":"Valid CSV imports successfully","filename":"valid.csv","csv":"name,price,description,imageUrl,category_id\nHW04_valid_01,1000,valid row,https://example.com/1.png,1","expected":"success"},
+{"id":"TC-FR16-02","scenario":"TXT extension is rejected","filename":"wrong.txt","csv":"name,price,description,imageUrl,category_id\nHW04_txt_02,1000,row,,1","expected":"reject-extension"},
+{"id":"TC-FR16-03","scenario":"XLSX extension is rejected","filename":"wrong.xlsx","csv":"name,price,description,imageUrl,category_id\nHW04_xlsx_03,1000,row,,1","expected":"reject-extension"},
+{"id":"TC-FR16-04","scenario":"Exact required header is accepted","filename":"header.csv","csv":"name,price,description,imageUrl,category_id\nHW04_header_04,1000,row,,1","expected":"success"},
+{"id":"TC-FR16-05","scenario":"Missing required header is rejected","filename":"missing.csv","csv":"name,price,description,imageUrl\nHW04_missing_05,1000,row,","expected":"reject-header"},
+{"id":"TC-FR16-06","scenario":"Wrong header name is rejected","filename":"wrongheader.csv","csv":"product_name,price,description,imageUrl,category_id\nHW04_wrongheader_06,1000,row,,1","expected":"reject-header"},
+{"id":"TC-FR16-07","scenario":"Empty product name is rejected","filename":"emptyname.csv","csv":"name,price,description,imageUrl,category_id\n,1000,row,,1","expected":"row-error"},
+{"id":"TC-FR16-08","scenario":"One-character product name is accepted","filename":"onechar.csv","csv":"name,price,description,imageUrl,category_id\nA,1000,row,,1","expected":"success"},
+{"id":"TC-FR16-09","scenario":"Negative price is rejected","filename":"negative.csv","csv":"name,price,description,imageUrl,category_id\nHW04_negative_09,-1,row,,1","expected":"row-error"},
+{"id":"TC-FR16-10","scenario":"Zero price is rejected","filename":"zero.csv","csv":"name,price,description,imageUrl,category_id\nHW04_zero_10,0,row,,1","expected":"row-error"},
+{"id":"TC-FR16-11","scenario":"Minimum positive price is accepted","filename":"minimum.csv","csv":"name,price,description,imageUrl,category_id\nHW04_minimum_11,1,row,,1","expected":"success"},
+{"id":"TC-FR16-12","scenario":"Quoted comma is parsed as one field","filename":"quoted.csv","csv":"name,price,description,imageUrl,category_id\nHW04_quoted_12,1000,\"Phone, 128GB\",,1","expected":"success-description"},
+{"id":"TC-FR16-13","scenario":"Unquoted comma is rejected or safely handled","filename":"unquoted.csv","csv":"name,price,description,imageUrl,category_id\nHW04_unquoted_13,1000,Phone, 128GB,,1","expected":"reject-malformed"},
+{"id":"TC-FR16-14","scenario":"All valid rows are imported","filename":"allvalid.csv","csv":"name,price,description,imageUrl,category_id\nHW04_allvalid_14a,1000,a,,1\nHW04_allvalid_14b,2000,b,,1\nHW04_allvalid_14c,3000,c,,1","expected":"three"},
+{"id":"TC-FR16-15","scenario":"One invalid row rolls back entire import","filename":"oneinvalid.csv","csv":"name,price,description,imageUrl,category_id\nHW04_rollback_15a,1000,a,,1\n,2000,b,,1\nHW04_rollback_15c,3000,c,,1","expected":"rollback"},
+{"id":"TC-FR16-16","scenario":"Invalid first row rolls back","filename":"invalidfirst.csv","csv":"name,price,description,imageUrl,category_id\n,1000,a,,1\nHW04_rollback_16b,2000,b,,1\nHW04_rollback_16c,3000,c,,1","expected":"rollback"},
+{"id":"TC-FR16-17","scenario":"Invalid last row rolls back","filename":"invalidlast.csv","csv":"name,price,description,imageUrl,category_id\nHW04_rollback_17a,1000,a,,1\nHW04_rollback_17b,2000,b,,1\n,3000,c,,1","expected":"rollback"},
+{"id":"TC-FR16-18","scenario":"Multiple invalid rows roll back","filename":"multipleinvalid.csv","csv":"name,price,description,imageUrl,category_id\n,1000,a,,1\nHW04_rollback_18b,2000,b,,1\n,3000,c,,1","expected":"rollback"},
+{"id":"TC-FR16-19","scenario":"Import reports row error and reason","filename":"errorreport.csv","csv":"name,price,description,imageUrl,category_id\nHW04_error_19a,1000,a,,1\n,2000,b,,1","expected":"error-report"},
+{"id":"TC-FR16-20","scenario":"Failed import leaves no partial product","filename":"verifyrollback.csv","csv":"name,price,description,imageUrl,category_id\nHW04_rollback_20a,1000,a,,1\n,2000,b,,1","expected":"rollback"}
+]

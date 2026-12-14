@@ -1,0 +1,39 @@
+const { test, expect } = require('@playwright/test');
+const env = require('../data/environment.json');
+const cases = require('../data/fr16.json');
+async function adminLogin(page) {
+  await page.goto(env.adminUrl);
+  await page.getByPlaceholder('Email').fill(env.admin.email);
+  await page.locator('input[type="password"]').fill(env.admin.password);
+  await page.getByRole('button',{name:'Login'}).click();
+  await page.getByText('Sản phẩm',{exact:true}).click();
+  await expect(page.getByText('Import sản phẩm từ CSV')).toBeVisible();
+}
+for (const c of cases) test(`${c.id} ${c.scenario}`, async ({page,request}) => {
+  await adminLogin(page);
+  const input=page.locator('input[type="file"]');
+  await input.setInputFiles({name:c.filename,mimeType:'text/csv',buffer:Buffer.from(c.csv)});
+  const importButton=page.getByRole('button',{name:/Import \d+ sản phẩm/});
+  await expect(importButton).toBeEnabled(); await importButton.click();
+  const result=page.locator('.mt-2.p-3'); await expect(result).toBeVisible();
+  if (c.expected==='success') await expect(result).toContainText('Import hoàn tất: 1/1');
+  if (c.expected==='three') await expect(result).toContainText('3/3');
+  if (c.expected==='reject-extension' || c.expected==='reject-header' || c.expected==='reject-malformed') {
+    const firstRow=c.csv.split('\n')[1] || '';
+    const name=firstRow.split(',')[0];
+    if (name) {
+      const products=await request.get(`${env.apiUrl}/products`);
+      const rows=await products.json();
+      expect(rows.some(p=>p.name===name), `${c.id} must not add a rejected row`).toBe(false);
+    } else {
+      await expect(result).toContainText(/Hàng 2|error|lỗi|không hợp lệ/i);
+      await expect(result).not.toContainText('1/1');
+    }
+  }
+  if (c.expected==='row-error' || c.expected==='error-report') await expect(result).toContainText(/Hàng|error|lỗi/i);
+  if (c.expected==='rollback') {
+    const products=await request.get(`${env.apiUrl}/products`); const rows=await products.json();
+    expect(rows.some(p=>p.name.startsWith('HW04_rollback_') && p.name.includes(c.id.slice(-2)))).toBe(false);
+  }
+  if (c.expected==='success-description') await expect(result).toContainText('1/1');
+});
