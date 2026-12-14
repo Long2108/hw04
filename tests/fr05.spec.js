@@ -12,7 +12,7 @@ for (const c of cases) test(`${c.id} ${c.scenario}`, async ({ page }) => {
     if(c.kind==='search'){ await expect(page.locator('main img')).toHaveCount(c.expectedCount); if(c.expectedName) await expect(page.getByRole('heading',{name:c.expectedName})).toBeVisible(); }
     else {
       await expect.poll(()=>page.evaluate(()=>window.__hw04xss)).toBeUndefined();
-      const echoedQuery=page.locator('main span').last();
+      const echoedQuery=page.locator('main .mb-4 span');
       await expect(echoedQuery).toHaveText(c.query);
       await expect(echoedQuery).toHaveJSProperty('childElementCount',0);
       await expect(page.locator('main script, main img[onerror], main [onclick]')).toHaveCount(0);
