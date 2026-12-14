@@ -10,7 +10,7 @@
 {"id":"TC-FR16-09","scenario":"Negative price is rejected","filename":"negative.csv","csv":"name,price,description,imageUrl,category_id\nHW04_negative_09,-1,row,,1","expected":"row-error"},
 {"id":"TC-FR16-10","scenario":"Zero price is rejected","filename":"zero.csv","csv":"name,price,description,imageUrl,category_id\nHW04_zero_10,0,row,,1","expected":"row-error"},
 {"id":"TC-FR16-11","scenario":"Minimum positive price is accepted","filename":"minimum.csv","csv":"name,price,description,imageUrl,category_id\nHW04_minimum_11,1,row,,1","expected":"success"},
-{"id":"TC-FR16-12","scenario":"Quoted comma is parsed as one field","filename":"quoted.csv","csv":"name,price,description,imageUrl,category_id\nHW04_quoted_12,1000,\"Phone, 128GB\",,1","expected":"success-description"},
+{"id":"TC-FR16-12","scenario":"Quoted comma is parsed as one field","filename":"quoted.csv","csv":"name,price,description,imageUrl,category_id\nHW04_quoted_12,1000,\"Phone, 128GB\",,1","expected":"success-description","expectedDescription":"Phone, 128GB"},
 {"id":"TC-FR16-13","scenario":"Unquoted comma is rejected or safely handled","filename":"unquoted.csv","csv":"name,price,description,imageUrl,category_id\nHW04_unquoted_13,1000,Phone, 128GB,,1","expected":"reject-malformed"},
 {"id":"TC-FR16-14","scenario":"All valid rows are imported","filename":"allvalid.csv","csv":"name,price,description,imageUrl,category_id\nHW04_allvalid_14a,1000,a,,1\nHW04_allvalid_14b,2000,b,,1\nHW04_allvalid_14c,3000,c,,1","expected":"three"},
 {"id":"TC-FR16-15","scenario":"One invalid row rolls back entire import","filename":"oneinvalid.csv","csv":"name,price,description,imageUrl,category_id\nHW04_rollback_15a,1000,a,,1\n,2000,b,,1\nHW04_rollback_15c,3000,c,,1","expected":"rollback"},

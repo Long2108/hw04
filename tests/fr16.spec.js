@@ -35,5 +35,12 @@ for (const c of cases) test(`${c.id} ${c.scenario}`, async ({page,request}) => {
     const products=await request.get(`${env.apiUrl}/products`); const rows=await products.json();
     expect(rows.some(p=>p.name.startsWith('HW04_rollback_') && p.name.includes(c.id.slice(-2)))).toBe(false);
   }
-  if (c.expected==='success-description') await expect(result).toContainText('1/1');
+  if (c.expected==='success-description') {
+    await expect(result).toContainText('1/1');
+    const products=await request.get(`${env.apiUrl}/products`);
+    const rows=await products.json();
+    const imported=rows.find(p=>p.name===c.csv.split('\n')[1].split(',')[0]);
+    expect(imported,`${c.id} product should be persisted`).toBeTruthy();
+    expect(imported.description,`${c.id} should preserve a quoted comma`).toBe(c.expectedDescription);
+  }
 });
