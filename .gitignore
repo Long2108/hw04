@@ -3,8 +3,6 @@ runtime/database.sqlite*
 test-results/
 playwright-report/
 tmp/
-reports/*/trace/
-reports/*/data/
 *.zip
 inspect-html.cjs
 inspect_report.py
