@@ -31,6 +31,14 @@ for (const c of cases) test(`${c.id} ${c.scenario}`, async ({page,request}) => {
     }
   }
   if (c.expected==='row-error' || c.expected==='error-report') await expect(result).toContainText(/Hàng|error|lỗi/i);
+  if (c.expected==='row-error') {
+    const attemptedName=(c.csv.split(/\r?\n/)[1]||'').split(',')[0].trim();
+    if (attemptedName) {
+      const products=await request.get(`${env.apiUrl}/products`);
+      const rows=await products.json();
+      expect(rows.some(p=>p.name===attemptedName),`${c.id} rejected product must not be persisted`).toBe(false);
+    }
+  }
   if (c.expected==='rollback') {
     const products=await request.get(`${env.apiUrl}/products`); const rows=await products.json();
     expect(rows.some(p=>p.name.startsWith('HW04_rollback_') && p.name.includes(c.id.slice(-2)))).toBe(false);
