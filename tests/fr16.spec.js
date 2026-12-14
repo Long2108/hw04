@@ -41,7 +41,9 @@ for (const c of cases) test(`${c.id} ${c.scenario}`, async ({page,request}) => {
   }
   if (c.expected==='rollback') {
     const products=await request.get(`${env.apiUrl}/products`); const rows=await products.json();
-    expect(rows.some(p=>p.name.startsWith('HW04_rollback_') && p.name.includes(c.id.slice(-2)))).toBe(false);
+    const attemptedNames=c.csv.split(/\r?\n/).slice(1).map(line=>line.split(',')[0].trim()).filter(Boolean);
+    const persistedNames=rows.filter(p=>attemptedNames.includes(p.name)).map(p=>p.name);
+    expect(persistedNames,`${c.id} must leave no partial rows after rollback`).toEqual([]);
   }
   if (c.expected==='success-description') {
     await expect(result).toContainText('1/1');
