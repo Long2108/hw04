@@ -1,0 +1,185 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@page { size:A4; margin:18mm 17mm 20mm; }
+body { font-family:Arial,"Segoe UI",sans-serif; color:#162033; font-size:10pt; line-height:1.48; }
+h1 { color:#123b69; font-size:23pt; border-bottom:3px solid #16a6a1; padding-bottom:8px; }
+h2 { color:#164c7a; font-size:15pt; margin-top:22px; page-break-after:avoid; }
+h3 { color:#174b65; page-break-after:avoid; }
+p,li { orphans:3; widows:3; }
+table { border-collapse:collapse; width:100%; font-size:8.5pt; margin:12px 0; page-break-inside:avoid; }
+th { background:#e9f3fa; color:#123b69; }
+th,td { border:1px solid #b7c5d4; padding:6px; vertical-align:top; }
+blockquote { background:#f1f7fa; border-left:4px solid #16a6a1; padding:6px 12px; }
+code { background:#f1f4f7; padding:1px 3px; font-family:Consolas,monospace; }
+a { color:#067d91; }
+</style></head><body><h1>HW04 - AI Automation Testing</h1>
+<p><strong>Sinh viên:</strong> Vũ Hoàng Long<br />
+<strong>MSSV:</strong> 23120058<br />
+<strong>SUT:</strong> EShop web<br />
+<strong>Framework:</strong> Playwright Test, Chromium, Firefox, WebKit<br />
+<strong>Đề tham chiếu:</strong> <a href="../2026.HW04.Automation%20Testing_En.md"><code>2026.HW04.Automation Testing_En.md</code></a></p>
+<h2>1. Phạm vi</h2>
+<p>Theo HW02, ba feature web được giữ nguyên và lấy mỗi feature từ một pool: <strong>FR-05 Product Listing &amp; Search (Pool A)</strong>, <strong>FR-11 Order History View (Pool B)</strong> và <strong>FR-16 Product Import from CSV (Pool C)</strong>. Phần Mobile FR-05 của HW02 bị loại vì đề HW04 yêu cầu web. FR-16 được kiểm tra qua giao diện admin; FR-05 và FR-11 qua giao diện khách hàng.</p>
+<h2>2. Cách tổ chức automation</h2>
+<p>Mỗi feature có test case trong JSON tách biệt khỏi mã kiểm thử. Tài khoản demo được đặt trong <code>data/environment.json</code>; CSV đầu vào FR-16 được lưu thành dữ liệu trong <code>data/fr16.json</code>, rồi truyền thành file upload cho trình duyệt. Playwright chạy tuần tự mỗi test trên ba engine để hạn chế dữ liệu dùng chung gây nhiễu. Mỗi lượt feature × browser tạo HTML report riêng tại <code>reports/&lt;feature&gt;-&lt;browser&gt;/index.html</code>. Footer của report hiển thị MSSV và timestamp ISO.</p>
+<p>Test assertions dùng nhiều dạng: số lượng locator (<code>toHaveCount</code>), nội dung/hiển thị (<code>toContainText</code>, <code>toBeVisible</code>), thuộc tính (<code>toHaveAttribute</code>), CSS class (<code>toHaveClass</code>), URL/HTTP status và truy vấn dữ liệu API sau import. FR-11 dùng stub API có payload xác định cho ma trận UI/status; kiểm tra riêng quyền truy cập API dùng backend đang chạy.</p>
+<h2>3. Kết quả chạy</h2>
+<p>Tổng hợp chính thức nằm ở <a href="../reports/execution-summary.json"><code>reports/execution-summary.json</code></a>; HTML là nguồn xem chi tiết từng test, trace và screenshot khi fail. Số lượng test được thiết kế: FR-05 = 12, FR-11 = 14, FR-16 = 20. Tổng = 46 test case × 3 browser = 138 lượt test.</p>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th style="text-align: right;">Số test case</th>
+<th style="text-align: right;">Browser runs</th>
+<th style="text-align: right;">Pass</th>
+<th style="text-align: right;">Fail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FR-05</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>FR-11</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">39</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>FR-16</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">36</td>
+</tr>
+<tr>
+<td><strong>Tổng</strong></td>
+<td style="text-align: right;"><strong>46</strong></td>
+<td style="text-align: right;"><strong>9</strong></td>
+<td style="text-align: right;"><strong>90</strong></td>
+<td style="text-align: right;"><strong>48</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Các assertion fail là bằng chứng quan sát trong lần chạy này, không được đổi expected để che lỗi sản phẩm. Nhóm lỗi HW02 có thể tái hiện gồm: markup search bị chèn vào DOM; ảnh product có alt rỗng; có hai h1; CSV extension/format không được kiểm tra đủ; giá âm/0 được nhận; dấu phẩy trong CSV không được parse theo chuẩn; import có thể commit một phần. FR-11 kiểm tra trực tiếp truy cập order endpoint và lịch sử UI.</p>
+<h2>4. Review mã do AI tạo</h2>
+<table>
+<thead>
+<tr>
+<th>Điểm AI ban đầu chưa đúng/thiếu</th>
+<th>Điều chỉnh khi review</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dùng <code>locator('script')</code> toàn trang sẽ bắt cả script runtime của Vite</td>
+<td>Giới hạn assertion vào <code>&lt;main&gt;</code>, đúng phạm vi nội dung do search render</td>
+</tr>
+<tr>
+<td>Giả định locale định dạng tiền tệ luôn dùng dấu chấm</td>
+<td>Dựa trên định dạng quan sát ở trình duyệt Chromium (<code>120,000</code>)</td>
+</tr>
+<tr>
+<td>Giả định order ID 1 đã tồn tại cho test isolation</td>
+<td>Tạo order qua API trong chính test rồi kiểm tra truy cập không xác thực</td>
+</tr>
+<tr>
+<td>Kiểm tra loading bằng thời gian chờ cố định dễ flaky</td>
+<td>Chặn request product, trì hoãn phản hồi có chủ đích và assert trạng thái giao diện ổn định</td>
+</tr>
+<tr>
+<td>CSV parser trong ứng dụng dùng split dấu phẩy đơn giản; expected ban đầu chưa phân biệt các hậu quả</td>
+<td>Kiểm tra kết quả preview/import và xác minh lại danh sách product/API</td>
+</tr>
+</tbody>
+</table>
+<p>Hạn chế còn lại: trường hợp CSV malformed và rollback phụ thuộc dữ liệu của database test; nhiều assertion có thể phát hiện regression nhưng chưa phải mọi message đều khẳng định được nguyên nhân gốc. Các case xác thực giao diện dùng API mock có chủ đích; chúng chứng minh rendering/state mapping, không chứng minh API production trả đúng payload.</p>
+<h2>5. Bug được xác nhận và GitHub Issues</h2>
+<p>HW02 đã ghi nhận 17 bug cho các feature tương ứng. Lần automation này sinh report và screenshot cục bộ cho assertion fail; chi tiết phát hiện HW04 có trong <a href="Bug-Report.md"><code>Bug-Report.md</code></a>. Tạo 9 issue tại <a href="https://github.com/Long2108/hw04/issues">Long2108/hw04</a>: #1–#3 (FR-05), #4 (FR-11), #5–#9 (FR-16). Screenshot Playwright được đính kèm vào cả 9 issue; các report HTML cục bộ cũng giữ screenshot và trace.</p>
+<h2>6. Demo video, repository, commit log</h2>
+<p>Yêu cầu demo là video YouTube unlisted tối thiểu 5 phút, lời thuyết minh tiếng Việt do sinh viên tự thu, và phải có face-cam hoặc terminal chạy <code>whoami</code> cùng <code>hostname</code>. Video chưa được quay nên chưa có link. Repo <a href="https://github.com/Long2108/hw04">Long2108/hw04</a> có mã nguồn, dữ liệu, reports và evidence. Lịch sử tại <a href="../git-commit-log.txt"><code>git-commit-log.txt</code></a> ghi nhận 9 commit test-script, vượt yêu cầu tối thiểu 8. Video cần sinh viên tự quay; không tạo video/giọng đọc giả.</p>
+<h2>7. Summary và tự đánh giá</h2>
+<table>
+<thead>
+<tr>
+<th>Chỉ số</th>
+<th style="text-align: right;">Giá trị</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Feature</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Test case đã tự động hóa</td>
+<td style="text-align: right;">46</td>
+</tr>
+<tr>
+<td>Test case thực thi</td>
+<td style="text-align: right;">138</td>
+</tr>
+<tr>
+<td>Pass / Fail</td>
+<td style="text-align: right;">90 / 48</td>
+</tr>
+<tr>
+<td>Browser run</td>
+<td style="text-align: right;">9 (mỗi feature chạy 3 browser)</td>
+</tr>
+<tr>
+<td>GitHub issues</td>
+<td style="text-align: right;">9 issues created with screenshots attached</td>
+</tr>
+<tr>
+<td>Demo link</td>
+<td style="text-align: right;">Chưa có - video cần sinh viên tự quay</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Tiêu chí</th>
+<th style="text-align: right;">Điểm tối đa</th>
+<th style="text-align: right;">Tự đánh giá</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Task 1 - FR-05</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">22</td>
+</tr>
+<tr>
+<td>Task 1 - FR-11</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr>
+<td>Task 1 - FR-16</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">22</td>
+</tr>
+<tr>
+<td>Demo video</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Agent Skill</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td><strong>Tổng</strong></td>
+<td style="text-align: right;"><strong>100</strong></td>
+<td style="text-align: right;"><strong>72</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Điểm tự đánh giá là ước lượng bảo thủ; video demo do sinh viên tự thu vẫn còn thiếu, nên chưa chấm mục demo và chưa thể đạt 90 khi chưa có video.</p></body></html>

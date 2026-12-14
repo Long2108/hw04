@@ -1,0 +1,104 @@
+{
+  "runBy": "23120058",
+  "generatedAt": "2026-12-14T05:36:42.890Z",
+  "features": 3,
+  "featureTestCases": 46,
+  "browserRuns": 9,
+  "total": 138,
+  "passed": 90,
+  "failed": 48,
+  "flaky": 0,
+  "skipped": 0,
+  "runs": [
+    {
+      "feature": "fr05",
+      "browser": "chromium",
+      "total": 12,
+      "passed": 9,
+      "failed": 3,
+      "flaky": 0,
+      "skipped": 0,
+      "report": "reports\\fr05-chromium\\index.html"
+    },
+    {
+      "feature": "fr05",
+      "browser": "firefox",
+      "total": 12,
+      "passed": 9,
+      "failed": 3,
+      "flaky": 0,
+      "skipped": 0,
+      "report": "reports\\fr05-firefox\\index.html"
+    },
+    {
+      "feature": "fr05",
+      "browser": "webkit",
+      "total": 12,
+      "passed": 9,
+      "failed": 3,
+      "flaky": 0,
+      "skipped": 0,
+      "report": "reports\\fr05-webkit\\index.html"
+    },
+    {
+      "feature": "fr11",
+      "browser": "chromium",
+      "total": 14,
+      "passed": 13,
+      "failed": 1,
+      "flaky": 0,
+      "skipped": 0,
+      "report": "reports\\fr11-chromium\\index.html"
+    },
+    {
+      "feature": "fr11",
+      "browser": "firefox",
+      "total": 14,
+      "passed": 13,
+      "failed": 1,
+      "flaky": 0,
+      "skipped": 0,
+      "report": "reports\\fr11-firefox\\index.html"
+    },
+    {
+      "feature": "fr11",
+      "browser": "webkit",
+      "total": 14,
+      "passed": 13,
+      "failed": 1,
+      "flaky": 0,
+      "skipped": 0,
+      "report": "reports\\fr11-webkit\\index.html"
+    },
+    {
+      "feature": "fr16",
+      "browser": "chromium",
+      "total": 20,
+      "passed": 8,
+      "failed": 12,
+      "flaky": 0,
+      "skipped": 0,
+      "report": "reports\\fr16-chromium\\index.html"
+    },
+    {
+      "feature": "fr16",
+      "browser": "firefox",
+      "total": 20,
+      "passed": 8,
+      "failed": 12,
+      "flaky": 0,
+      "skipped": 0,
+      "report": "reports\\fr16-firefox\\index.html"
+    },
+    {
+      "feature": "fr16",
+      "browser": "webkit",
+      "total": 20,
+      "passed": 8,
+      "failed": 12,
+      "flaky": 0,
+      "skipped": 0,
+      "report": "reports\\fr16-webkit\\index.html"
+    }
+  ]
+}

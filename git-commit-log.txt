@@ -1,0 +1,24 @@
+HW04 Playwright test-script commit log
+Repository: https://github.com/Long2108/hw04
+Branch: main
+Countable commits: 9 (each changes at least one .spec.js test script)
+
+cfde002 | 2026-12-14T12:32:28+07:00 | Target search echo and capture exposed order response
+  tests/fr05.spec.js
+  tests/fr11.spec.js
+1ec56f1 | 2026-12-14T12:26:35+07:00 | Check every candidate row after failed import
+  tests/fr16.spec.js
+7b33758 | 2026-12-14T12:26:24+07:00 | Verify invalid CSV rows do not persist
+  tests/fr16.spec.js
+c014401 | 2026-12-14T12:26:14+07:00 | Assert quoted CSV field persists without splitting
+  tests/fr16.spec.js
+190f3fd | 2026-12-14T12:25:59+07:00 | Add owner positive control to FR-11 privacy test
+  tests/fr11.spec.js
+11c0d3b | 2026-12-14T12:25:50+07:00 | Strengthen FR-05 search markup assertions
+  tests/fr05.spec.js
+4e79b4d | 2026-12-14T12:25:40+07:00 | Add FR-16 CSV import validation cases
+  tests/fr16.spec.js
+1788c1e | 2026-12-14T12:25:36+07:00 | Add FR-11 order history and access tests
+  tests/fr11.spec.js
+c2dd0eb | 2026-12-14T12:25:32+07:00 | Add FR-05 data-driven listing and search tests
+  tests/fr05.spec.js
