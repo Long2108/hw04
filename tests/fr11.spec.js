@@ -16,6 +16,9 @@ for (const c of cases) test(`${c.id} ${c.scenario}`, async ({page,request}) => {
     const {token}=await login.json();
     const created=await request.post(`${env.apiUrl}/checkout`,{headers:{Authorization:`Bearer ${token}`},data:{total_amount:777000,shipping_address:'isolation test'}});
     const {orderId}=await created.json();
+    const ownerResponse=await request.get(`${env.apiUrl}/orders/${orderId}`,{headers:{Authorization:`Bearer ${token}`}});
+    expect(ownerResponse.status(),'owner access is the positive control for this order').toBe(200);
+    expect((await ownerResponse.json()).id).toBe(orderId);
     const response=await request.get(`${env.apiUrl}/orders/${orderId}`);
     expect(response.status(), 'private order endpoint must deny unauthenticated access').toBe(401); return;
   }
