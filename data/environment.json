@@ -1,0 +1,4 @@
+{
+  "studentId":"23120058","studentName":"Vũ Hoàng Long","baseUrl":"http://127.0.0.1:5173","adminUrl":"http://127.0.0.1:5174","apiUrl":"http://127.0.0.1:3000/api",
+  "user":{"email":"test@eshop.com","password":"Test1234!"},"admin":{"email":"admin@eshop.com","password":"Admin123!"}
+}

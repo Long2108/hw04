@@ -1,0 +1,16 @@
+[
+{"id":"TC-FR11-01","scenario":"Guest cannot see order history","kind":"guest"},
+{"id":"TC-FR11-02","scenario":"Signed-in user can open order history","kind":"signed-in"},
+{"id":"TC-FR11-03","scenario":"Empty order history state","kind":"empty"},
+{"id":"TC-FR11-04","scenario":"One order appears in history","kind":"one"},
+{"id":"TC-FR11-05","scenario":"Multiple orders appear in history","kind":"multiple"},
+{"id":"TC-FR11-06","scenario":"Own order is visible to owner","kind":"own"},
+{"id":"TC-FR11-07","scenario":"Another user's order is isolated","kind":"isolation"},
+{"id":"TC-FR11-08","scenario":"Pending state label","kind":"status","status":"pending","label":"Chờ xác nhận"},
+{"id":"TC-FR11-09","scenario":"Confirmed state label","kind":"status","status":"confirmed","label":"Đã xác nhận"},
+{"id":"TC-FR11-10","scenario":"Shipping state label","kind":"status","status":"shipping","label":"Đang giao"},
+{"id":"TC-FR11-11","scenario":"Delivered state label","kind":"status","status":"delivered","label":"Đã giao"},
+{"id":"TC-FR11-12","scenario":"Canceled state label","kind":"status","status":"canceled","label":"Đã hủy"},
+{"id":"TC-FR11-13","scenario":"Order row exposes required fields","kind":"fields"},
+{"id":"TC-FR11-14","scenario":"Status uses visual distinction","kind":"color"}
+]
